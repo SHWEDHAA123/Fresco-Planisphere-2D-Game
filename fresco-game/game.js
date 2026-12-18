@@ -100,3 +100,20 @@ function draw(){
  for(let i=0;i<24;i++){const a=s.rot+i*TAU/24;ctx.beginPath();ctx.moveTo(CX+Math.cos(a)*(R-14),CY+Math.sin(a)*(R-14));ctx.lineTo(CX+Math.cos(a)*R,CY+Math.sin(a)*R);ctx.stroke()}
  ctx.beginPath();ctx.arc(CX,CY,R*.34,0,TAU);ctx.stroke();
  ctx.beginPath();ctx.arc(CX,CY,12,0,TAU);ctx.fillStyle='#7a5c3a';ctx.fill();
+ // window
+ const wx=CX+Math.cos(s.win)*R*.66,wy=CY+Math.sin(s.win)*R*.66;
+ const warn=L.jump&&s.jumpT>L.jump-1.6&&Math.floor(s.jumpT*6)%2===0;
+ ctx.save();ctx.setLineDash([6,5]);ctx.lineWidth=3;ctx.strokeStyle=warn?'#ff5a4a':'#c98a1b';ctx.beginPath();ctx.arc(wx,wy,50,0,TAU);ctx.stroke();ctx.restore();
+ ctx.beginPath();ctx.arc(CX,CY,R+14,s.win-.18,s.win+.18);ctx.lineWidth=10;ctx.strokeStyle=warn?'#ff5a4a':'#c98a1b';ctx.stroke();
+ // items
+ const target=L.targets[s.tIdx];
+ for(const it of s.items){
+  const th=s.rot+it.a,x=CX+Math.cos(th)*R*.66,y=CY+Math.sin(th)*R*.66;
+  const aligned=Math.abs(wrap(th-s.win))<.12;
+  const col=it.done?'#d99a00':(aligned&&it.name===target?'#1f3fae':'#3b2f6b');
+  shape(it.name,x,y,36,th+Math.PI/2,col,it.done?3:2.2,it.done||aligned);
+  if(it.done||aligned){ctx.fillStyle='#2a2118';ctx.font='bold 12px Georgia';ctx.textAlign='center';ctx.fillText(it.name,x,y+52)}
+ }
+ // progress rings
+ if(s.prog>0){ctx.beginPath();ctx.arc(wx,wy,58,-Math.PI/2,-Math.PI/2+TAU*s.prog);ctx.lineWidth=6;ctx.strokeStyle='#2fa84f';ctx.stroke()}
+ if(s.wrong>0){ctx.beginPath();ctx.arc(wx,wy,58,-Math.PI/2,-Math.PI/2+TAU*s.wrong);ctx.lineWidth=6;ctx.strokeStyle='#d33';ctx.stroke()}
