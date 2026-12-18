@@ -10,3 +10,10 @@ const SH={
  'Scorpius':{p:[[-.9,-.6],[-.6,-.3],[-.3,-.1],[0,0],[.3,.2],[.5,.6],[.9,.7],[.9,.3]],l:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7]],f:'Scorpius: the red star Antares marks the scorpion’s heart.'},
  'Gemini':{p:[[-.5,-1],[.5,-1],[-.5,0],[.5,0],[-.5,1],[.5,1]],l:[[0,2],[2,4],[1,3],[3,5],[0,1]],f:'Gemini: Castor and Pollux are the twin stars.'}
 };
+const LV=[
+ {names:['Orion','Big Dipper','Cassiopeia','Crux'],targets:['Orion','Big Dipper','Cassiopeia'],time:100,sent:[{x:200,v:55}],jump:0,title:'Guided starter'},
+ {names:['Orion','Big Dipper','Cassiopeia','Crux','Lyra','Cygnus'],targets:['Lyra','Crux','Orion','Cygnus'],time:85,sent:[{x:150,v:80},{x:650,v:-65}],jump:13,title:'Advanced multi-node'},
+ {names:['Orion','Big Dipper','Cassiopeia','Crux','Lyra','Scorpius'],targets:['Scorpius','Cassiopeia','Lyra','Big Dipper','Crux'],time:95,sent:[{x:150,v:85},{x:650,v:-70}],jump:12,title:'Crowded dome'},
+ {names:['Orion','Big Dipper','Cassiopeia','Crux','Lyra','Scorpius','Gemini'],targets:['Gemini','Orion','Scorpius','Cassiopeia','Lyra'],time:100,sent:[{x:140,v:95},{x:660,v:-80}],jump:10,title:'Restless sentries'},
+ {names:['Orion','Big Dipper','Cassiopeia','Crux','Lyra','Cygnus','Scorpius','Gemini'],targets:['Gemini','Cygnus','Scorpius','Orion','Lyra','Crux'],time:115,sent:[{x:130,v:90},{x:400,v:-75},{x:670,v:65}],jump:9,title:'The final sky'}
+];
