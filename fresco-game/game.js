@@ -178,3 +178,7 @@ function hold(id,key){const b=document.getElementById(id);
 hold('bl','l');hold('br','r');
 document.getElementById('rs').addEventListener('click',()=>{touched=true;init(s.lv)});
 document.getElementById('bs').addEventListener('click',()=>{touched=true;setMute(!muted)});
+// loop
+let prev=performance.now();
+function loop(t){const dt=Math.min(.05,(t-prev)/1000);prev=t;step(dt);grind(s.status==='play'?s.noise:0);draw();requestAnimationFrame(loop)}
+init(0);requestAnimationFrame(loop);
