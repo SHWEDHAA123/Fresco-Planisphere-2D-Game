@@ -29,3 +29,10 @@ const sfx={
  lose:()=>{[330,262,196,147].forEach((f,i)=>tone(f,.45,'sawtooth',.07,i*.18))}
 };
 function setMute(m){muted=m;document.getElementById('bs').textContent='Sound: '+(m?'off':'on')}
+const wrap=a=>((a+Math.PI)%TAU+TAU)%TAU-Math.PI;
+function init(lv){
+ const L=LV[lv],n=L.names.length,nm=[...L.names].sort(()=>Math.random()-.5);
+ s={lv,L,rot:Math.random()*TAU,vel:0,win:-Math.PI/2,items:nm.map((name,i)=>({name,a:i*TAU/n,done:false})),
+  tIdx:0,prog:0,wrong:0,time:L.time,alert:0,noise:0,status:'play',flash:0,fact:'',jumpT:0,
+  sent:L.sent.map(o=>({x:o.x,v:o.v}))};
+}
