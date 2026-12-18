@@ -17,3 +17,15 @@ const LV=[
  {names:['Orion','Big Dipper','Cassiopeia','Crux','Lyra','Scorpius','Gemini'],targets:['Gemini','Orion','Scorpius','Cassiopeia','Lyra'],time:100,sent:[{x:140,v:95},{x:660,v:-80}],jump:10,title:'Restless sentries'},
  {names:['Orion','Big Dipper','Cassiopeia','Crux','Lyra','Cygnus','Scorpius','Gemini'],targets:['Gemini','Cygnus','Scorpius','Orion','Lyra','Crux'],time:115,sent:[{x:130,v:90},{x:400,v:-75},{x:670,v:65}],jump:9,title:'The final sky'}
 ];
+let s,keys={l:0,r:0},drag=false,lastAng=0,lastT=0;
+let touched=false,muted=false,AC=null,GR=null;
+function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function tone(f,d,type,v,when){if(muted||!touched)return;const a=ac();if(!a)return;const t=a.currentTime+(when||0),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.07,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d)}
+function grind(n){if(!touched)return;const a=ac();if(!a)return;if(!GR){const o=a.createOscillator(),g=a.createGain();o.type='sawtooth';o.frequency.value=60;g.gain.value=0;o.connect(g);g.connect(a.destination);o.start();GR={o,g}}GR.g.gain.setTargetAtTime(muted?0:n*.035,a.currentTime,.05);GR.o.frequency.setTargetAtTime(55+n*50,a.currentTime,.05)}
+const sfx={
+ reveal:()=>{[523,659,784,1046].forEach((f,i)=>tone(f,.35,'sine',.08,i*.09))},
+ wrong:()=>{tone(150,.3,'sawtooth',.06);tone(110,.3,'sawtooth',.06,.1)},
+ win:()=>{[523,659,784,1046,1318].forEach((f,i)=>tone(f,.4,'sine',.09,i*.12))},
+ lose:()=>{[330,262,196,147].forEach((f,i)=>tone(f,.45,'sawtooth',.07,i*.18))}
+};
+function setMute(m){muted=m;document.getElementById('bs').textContent='Sound: '+(m?'off':'on')}
