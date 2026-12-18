@@ -36,3 +36,18 @@ function init(lv){
   tIdx:0,prog:0,wrong:0,time:L.time,alert:0,noise:0,status:'play',flash:0,fact:'',jumpT:0,
   sent:L.sent.map(o=>({x:o.x,v:o.v}))};
 }
+function step(dt){
+ if(s.status!=='play')return;
+ const L=s.L,dry=1-s.time/L.time;
+ const inp=keys.r-keys.l;
+ if(!drag){s.vel+=inp*7*(1-.45*dry)*dt;s.vel*=Math.exp(-(2.2+2*dry)*dt);if(!inp&&Math.abs(s.vel)<.02)s.vel=0}
+ else s.vel*=Math.exp(-6*dt);
+ s.vel=Math.max(-4,Math.min(4,s.vel));
+ s.rot=wrap(s.rot+s.vel*dt);
+ s.time-=dt;if(s.flash>0)s.flash-=dt;
+ for(const t of s.sent){t.x+=t.v*dt;if(t.x<110){t.x=110;t.v=Math.abs(t.v)}if(t.x>690){t.x=690;t.v=-Math.abs(t.v)}}
+ s.noise=Math.min(1,Math.abs(s.vel)/2);
+ let hear=0;for(const t of s.sent)hear=Math.max(hear,Math.max(.25,1-Math.abs(t.x-CX)/450));
+ if(s.noise>.3)s.alert+=(s.noise-.3)*hear*140*dt;else s.alert=Math.max(0,s.alert-18*dt);
+ if(s.alert>55&&!s.stir){s.stir=1;tone(220,.3,'triangle',.08)}if(s.alert<30)s.stir=0;
+ if(L.jump){s.jumpT+=dt;if(s.jumpT>=L.jump){s.jumpT=0;s.win=wrap(s.win+(Math.random()<.5?-1:1)*(1+Math.random()*1.5));s.prog=0;s.flash=.3;tone(880,.12,'square',.05)}}
