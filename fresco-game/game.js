@@ -151,3 +151,12 @@ function draw(){
 function advance(){
  if(s.status==='lost')init(s.lv);else if(s.status==='clear')init(s.lv+1);else if(s.status==='won')init(0);
 }
+// input
+addEventListener('keydown',e=>{
+ touched=true;const k=e.key.toLowerCase();
+ if(k==='a'||k==='arrowleft'){keys.l=1;e.preventDefault()}
+ if(k==='d'||k==='arrowright'){keys.r=1;e.preventDefault()}
+ if(k==='r')init(s.lv);if(k==='m')setMute(!muted);
+ if(k==='enter'||k===' '){if(s.status!=='play'){advance();e.preventDefault()}}
+});
+addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='a'||k==='arrowleft')keys.l=0;if(k==='d'||k==='arrowright')keys.r=0});
