@@ -129,3 +129,11 @@ function draw(){
   ctx.fillStyle='#2a2118';ctx.fillRect(t.x-12,520,24,6);
   ctx.fillStyle='#fff';ctx.font='bold 16px Georgia';ctx.textAlign='center';ctx.fillText(a>.5?'!':'z',t.x,516);
  }
+ // HUD
+ ctx.fillStyle='rgba(20,12,6,.6)';ctx.fillRect(0,0,W,62);
+ bar(14,12,210,16,s.time/L.time,'#c98a1b','Plaster '+Math.ceil(s.time)+'s');
+ ctx.fillStyle='#fff';ctx.font='13px Georgia';ctx.textAlign='left';ctx.fillText('Level '+(s.lv+1)+': '+L.title,14,50);
+ bar(576,12,210,16,s.noise,'#4a90c0','Noise');
+ bar(576,36,210,16,s.alert/100,s.alert>60?'#d33':'#d98a2f','Alert');
+ if(target){shape(target,282,32,16,0,'#fff',1.6,false);ctx.fillStyle='#fff';ctx.font='bold 17px Georgia';ctx.textAlign='left';ctx.fillText('Find: '+target,310,30);ctx.font='12px Georgia';ctx.fillText((s.tIdx+1)+' of '+n+' portals',310,50)}
+ if(s.flash>0&&s.status==='play'){ctx.fillStyle='rgba(220,40,40,'+Math.min(.35,s.flash)+')';ctx.fillRect(0,62,W,H-62)}
