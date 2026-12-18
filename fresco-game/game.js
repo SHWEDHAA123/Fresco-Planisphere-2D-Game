@@ -66,3 +66,16 @@ function step(dt){
  if(s.alert>=100){s.status='lost';s.msg='A sentry woke up. Spin slower, especially when one is near the center.';sfx.lose()}
  else if(s.time<=0){s.time=0;s.status='lost';s.msg='The lime plaster dried before the sky portals opened.';sfx.lose()}
 }
+function shape(name,x,y,k,rot,col,lw,glow){
+ const S=SH[name];ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=lw;
+ if(glow){ctx.shadowColor=col;ctx.shadowBlur=14}
+ ctx.beginPath();for(const[a,b]of S.l){ctx.moveTo(S.p[a][0]*k,S.p[a][1]*k);ctx.lineTo(S.p[b][0]*k,S.p[b][1]*k)}ctx.stroke();
+ for(const q of S.p){ctx.beginPath();ctx.arc(q[0]*k,q[1]*k,lw*1.8,0,7);ctx.fill()}
+ ctx.restore();
+}
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+function bar(x,y,w,h,f,col,label){
+ ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(x,y,w,h);ctx.fillStyle=col;ctx.fillRect(x,y,w*Math.max(0,Math.min(1,f)),h);
+ ctx.strokeStyle='#e8dcc0';ctx.lineWidth=1;ctx.strokeRect(x,y,w,h);
+ ctx.fillStyle='#fff';ctx.font='11px Georgia';ctx.textAlign='left';ctx.fillText(label,x+4,y+h-3);
+}
