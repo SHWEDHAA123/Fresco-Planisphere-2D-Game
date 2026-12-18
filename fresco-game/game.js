@@ -51,3 +51,18 @@ function step(dt){
  if(s.noise>.3)s.alert+=(s.noise-.3)*hear*140*dt;else s.alert=Math.max(0,s.alert-18*dt);
  if(s.alert>55&&!s.stir){s.stir=1;tone(220,.3,'triangle',.08)}if(s.alert<30)s.stir=0;
  if(L.jump){s.jumpT+=dt;if(s.jumpT>=L.jump){s.jumpT=0;s.win=wrap(s.win+(Math.random()<.5?-1:1)*(1+Math.random()*1.5));s.prog=0;s.flash=.3;tone(880,.12,'square',.05)}}
+ // alignment
+ const target=L.targets[s.tIdx];let k=null,best=.12;
+ for(const it of s.items){const d=Math.abs(wrap(s.rot+it.a-s.win));if(d<best){best=d;k=it}}
+ const slow=Math.abs(s.vel)<.35;
+ if(k&&slow&&!k.done){
+  if(k.name===target){s.prog+=dt/1.1;s.wrong=0}
+  else{s.prog=Math.max(0,s.prog-dt*2);s.wrong+=dt/.9;if(s.wrong>=1){s.time-=6;s.flash=.5;s.wrong=-.6;sfx.wrong()}}
+ }else{s.prog=Math.max(0,s.prog-dt*2);s.wrong=Math.min(0,s.wrong)<0?Math.min(0,s.wrong+dt):0}
+ if(s.prog>=1){
+  s.items.find(i=>i.name===target).done=true;s.fact=SH[target].f;s.tIdx++;s.prog=0;sfx.reveal();
+  if(s.tIdx>=L.targets.length){s.status=s.lv===LV.length-1?'won':'clear';sfx.win()}
+ }
+ if(s.alert>=100){s.status='lost';s.msg='A sentry woke up. Spin slower, especially when one is near the center.';sfx.lose()}
+ else if(s.time<=0){s.time=0;s.status='lost';s.msg='The lime plaster dried before the sky portals opened.';sfx.lose()}
+}
