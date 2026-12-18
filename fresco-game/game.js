@@ -117,3 +117,15 @@ function draw(){
  // progress rings
  if(s.prog>0){ctx.beginPath();ctx.arc(wx,wy,58,-Math.PI/2,-Math.PI/2+TAU*s.prog);ctx.lineWidth=6;ctx.strokeStyle='#2fa84f';ctx.stroke()}
  if(s.wrong>0){ctx.beginPath();ctx.arc(wx,wy,58,-Math.PI/2,-Math.PI/2+TAU*s.wrong);ctx.lineWidth=6;ctx.strokeStyle='#d33';ctx.stroke()}
+ // fact
+ ctx.fillStyle='#fff';ctx.font='13px Georgia';ctx.textAlign='center';
+ if(s.fact){ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(100,490,600,22);ctx.fillStyle='#fff';ctx.fillText(s.fact,CX,506)}
+ // walkway
+ ctx.fillStyle='#4a3522';ctx.fillRect(0,525,W,75);
+ ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=2;for(let x=0;x<W;x+=60){ctx.beginPath();ctx.moveTo(x,525);ctx.lineTo(x,600);ctx.stroke()}
+ for(const t of s.sent){
+  const a=s.alert/100,c=a>.6?'#e04a3a':a>.3?'#e0a030':'#6a8a5a';
+  ctx.fillStyle=c;ctx.fillRect(t.x-10,540,20,30);ctx.beginPath();ctx.arc(t.x,534,10,0,TAU);ctx.fillStyle='#e8c9a0';ctx.fill();
+  ctx.fillStyle='#2a2118';ctx.fillRect(t.x-12,520,24,6);
+  ctx.fillStyle='#fff';ctx.font='bold 16px Georgia';ctx.textAlign='center';ctx.fillText(a>.5?'!':'z',t.x,516);
+ }
