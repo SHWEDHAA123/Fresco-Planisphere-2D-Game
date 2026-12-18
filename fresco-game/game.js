@@ -137,3 +137,17 @@ function draw(){
  bar(576,36,210,16,s.alert/100,s.alert>60?'#d33':'#d98a2f','Alert');
  if(target){shape(target,282,32,16,0,'#fff',1.6,false);ctx.fillStyle='#fff';ctx.font='bold 17px Georgia';ctx.textAlign='left';ctx.fillText('Find: '+target,310,30);ctx.font='12px Georgia';ctx.fillText((s.tIdx+1)+' of '+n+' portals',310,50)}
  if(s.flash>0&&s.status==='play'){ctx.fillStyle='rgba(220,40,40,'+Math.min(.35,s.flash)+')';ctx.fillRect(0,62,W,H-62)}
+ // overlay
+ if(s.status!=='play'){
+  ctx.fillStyle='rgba(15,10,5,.78)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.textAlign='center';
+  const t={lost:'The fresco is lost',clear:'Level complete',won:'All sky portals open!'}[s.status];
+  ctx.font='bold 34px Georgia';ctx.fillText(t,CX,260);ctx.font='16px Georgia';
+  const sub=s.status==='lost'?s.msg:s.status==='clear'?'You read the sky. The next level is harder.':'You finished all 5 levels.';
+  ctx.fillText(sub,CX,300);
+  ctx.fillStyle='#ffd36b';ctx.font='bold 18px Georgia';
+  ctx.fillText(s.status==='lost'?'Tap or press Enter to retry':s.status==='clear'?'Tap or press Enter for the next level':'Tap or press Enter to play again',CX,350);
+ }
+}
+function advance(){
+ if(s.status==='lost')init(s.lv);else if(s.status==='clear')init(s.lv+1);else if(s.status==='won')init(0);
+}
